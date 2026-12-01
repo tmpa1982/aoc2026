@@ -17,9 +17,13 @@ private const val LAST_DAY = 12
  */
 fun main(args: Array<String>) {
     val requested = args.map { it.toIntOrNull() ?: usage("not a day number: $it") }
-    val days = requested.ifEmpty { (1..LAST_DAY).filter { findDay(it) != null } }
+    val days = if (requested.isEmpty()) {
+        (1..LAST_DAY).associateWith(::findDay).filterValues { it != null }
+    } else {
+        requested.associateWith(::findDay)
+    }
     if (days.isEmpty()) usage("no days implemented yet")
-    days.forEach(::runDay)
+    for ((number, day) in days) runDay(number, day)
 }
 
 fun findDay(number: Int): Day? {
@@ -38,9 +42,10 @@ fun findDay(number: Int): Day? {
     return instance as? Day ?: fail("aoc.days.$name must be declared as `object $name : Day`")
 }
 
-private fun runDay(number: Int) {
-    val day = findDay(number)
-        ?: return System.err.println("Day $number: not implemented (expected object aoc.days.Day%02d)".format(number))
+private fun runDay(number: Int, day: Day?) {
+    if (day == null) {
+        return System.err.println("Day $number: not implemented (expected object aoc.days.Day%02d)".format(number))
+    }
     val file = File("inputs/day%02d.txt".format(number))
     if (!file.exists()) {
         return System.err.println("Day $number: no input, save it to ${file.path} (https://adventofcode.com/2026/day/$number/input)")
