@@ -8,7 +8,7 @@ object Day01 : Day {
     override fun part2(input: String) = solve(input, leastFrequent = true)
 }
 
-private fun solve(input: String, leastFrequent: Boolean): Int {
+private fun solve(input: String, leastFrequent: Boolean): Long {
     val entries = input.lines()
         .map { line -> line.toInt() }
         .groupingBy { it }
@@ -25,6 +25,5 @@ private fun solve(input: String, leastFrequent: Boolean): Int {
 
     return sortedEntries
         .take(3)
-        .map { it.key }
-        .reduce { acc, i -> acc * i }
+        .fold(1L) { product, entry -> product * entry.key }
 }

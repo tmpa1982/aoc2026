@@ -12,13 +12,19 @@ class Day01Test {
     @Test
     fun part1() {
         // The three most frequent numbers are 2, 3 and 5.
-        assertEquals(2 * 3 * 5, Day01.part1(example))
+        assertEquals(2L * 3 * 5, Day01.part1(example))
     }
 
     @Test
     fun part2() {
         // The three least frequent numbers are 11, 13 and 7.
-        assertEquals(11 * 13 * 7, Day01.part2(example))
+        assertEquals(11L * 13 * 7, Day01.part2(example))
+    }
+
+    @Test
+    fun `product does not overflow Int`() {
+        val big = listOf(1000, 1000, 1000, 2000, 2000, 3000).joinToString("\n")
+        assertEquals(6_000_000_000L, Day01.part1(big))
     }
 
     @Test
