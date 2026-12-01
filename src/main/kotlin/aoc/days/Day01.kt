@@ -8,7 +8,7 @@ object Day01 : Day {
     override fun part2(input: String) = solve(input, true)
 }
 
-fun solve(input: String, ascending: Boolean): Int {
+private fun solve(input: String, ascending: Boolean): Int {
     val entries = input.lines()
         .mapNotNull { line -> line.toIntOrNull() }
         .groupingBy { it }
