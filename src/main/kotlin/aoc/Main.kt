@@ -50,7 +50,7 @@ private fun runDay(number: Int, day: Day?) {
     if (!file.exists()) {
         return System.err.println("Day $number: no input, save it to ${file.path} (https://adventofcode.com/2026/day/$number/input)")
     }
-    val input = file.readText().trimEnd('\n')
+    val input = file.readText().trimEnd('\r', '\n')
 
     println("Day $number")
     for ((part, solve) in listOf(1 to day::part1, 2 to day::part2)) {
