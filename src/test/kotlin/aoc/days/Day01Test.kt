@@ -32,4 +32,9 @@ class Day01Test {
     fun `rejects fewer than three distinct numbers`() {
         assertFailsWith<IllegalArgumentException> { Day01.part1("1\n1\n2") }
     }
+
+    @Test
+    fun `rejects a line that is not a number`() {
+        assertFailsWith<NumberFormatException> { Day01.part1("$example\n 4") }
+    }
 }

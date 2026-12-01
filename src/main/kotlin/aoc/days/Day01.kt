@@ -10,7 +10,7 @@ object Day01 : Day {
 
 private fun solve(input: String, ascending: Boolean): Int {
     val entries = input.lines()
-        .mapNotNull { line -> line.toIntOrNull() }
+        .map { line -> line.toInt() }
         .groupingBy { it }
         .eachCount()
         .entries
