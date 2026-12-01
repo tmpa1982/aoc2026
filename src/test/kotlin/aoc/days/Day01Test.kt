@@ -2,6 +2,7 @@ package aoc.days
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class Day01Test {
     // Not the puzzle's own example: a small input whose answers are easy to check by hand.
@@ -18,5 +19,17 @@ class Day01Test {
     fun part2() {
         // The three least frequent numbers are 11, 13 and 7.
         assertEquals(11 * 13 * 7, Day01.part2(example))
+    }
+
+    @Test
+    fun `rejects a tie for third place`() {
+        // 1 is most frequent, then 2, 3 and 4 all tie for second.
+        val tied = listOf(1, 1, 2, 3, 4).joinToString("\n")
+        assertFailsWith<IllegalArgumentException> { Day01.part1(tied) }
+    }
+
+    @Test
+    fun `rejects fewer than three distinct numbers`() {
+        assertFailsWith<IllegalArgumentException> { Day01.part1("1\n1\n2") }
     }
 }
