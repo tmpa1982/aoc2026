@@ -21,7 +21,7 @@ fun main(args: Array<String>) {
 
 fun findDay(number: Int): Day? = try {
     Class.forName("aoc.days.Day%02d".format(number)).getField("INSTANCE").get(null) as Day
-} catch (e: ClassNotFoundException) {
+} catch (_: ClassNotFoundException) {
     null
 }
 
