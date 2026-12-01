@@ -4,21 +4,19 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day01Test {
-    // Paste the example from the puzzle description here.
-    private val example = """
-        a
-        b
-        c
-    """.trimIndent()
+    // Not the puzzle's own example: a small input whose answers are easy to check by hand.
+    // Counts: 2 x4, 3 x3, 5 x3, 7 x2, 11 x1, 13 x1.
+    private val example = listOf(3, 2, 11, 5, 2, 7, 3, 13, 5, 2, 7, 3, 5, 2).joinToString("\n")
 
     @Test
     fun part1() {
-        // The expected value's type must match what part1 returns (e.g. 3 vs 3L).
-        assertEquals(3, Day01.part1(example))
+        // The three most frequent numbers are 2, 3 and 5.
+        assertEquals(2 * 3 * 5, Day01.part1(example))
     }
 
     @Test
     fun part2() {
-        assertEquals(null, Day01.part2(example))
+        // The three least frequent numbers are 11, 13 and 7.
+        assertEquals(11 * 13 * 7, Day01.part2(example))
     }
 }
