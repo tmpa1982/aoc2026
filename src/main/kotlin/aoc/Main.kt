@@ -19,10 +19,20 @@ fun main(args: Array<String>) {
     days.forEach(::runDay)
 }
 
-fun findDay(number: Int): Day? = try {
-    Class.forName("aoc.days.Day%02d".format(number)).getField("INSTANCE").get(null) as Day
-} catch (_: ClassNotFoundException) {
-    null
+fun findDay(number: Int): Day? {
+    val name = "Day%02d".format(number)
+    val cls = try {
+        Class.forName("aoc.days.$name")
+    } catch (_: ClassNotFoundException) {
+        return null
+    }
+    // A Kotlin `object` exposes its instance as a static INSTANCE field; a `class` has none.
+    val instance = try {
+        cls.getField("INSTANCE").get(null)
+    } catch (_: NoSuchFieldException) {
+        null
+    }
+    return instance as? Day ?: fail("aoc.days.$name must be declared as `object $name : Day`")
 }
 
 private fun runDay(number: Int) {
@@ -44,5 +54,10 @@ private fun runDay(number: Int) {
 private fun usage(message: String): Nothing {
     System.err.println("error: $message")
     System.err.println("usage: ./gradlew run [--args=\"<day> [<day> ...]\"]")
+    exitProcess(1)
+}
+
+private fun fail(message: String): Nothing {
+    System.err.println("error: $message")
     exitProcess(1)
 }
