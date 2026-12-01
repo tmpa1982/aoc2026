@@ -17,9 +17,16 @@ application {
 }
 
 // The installed JDK is 27, but Kotlin 2.4 can only target up to JVM 26.
-// Pin Java's target to match so Kotlin's JVM-target validation passes.
+// Pin both targets explicitly: Kotlin's JVM-target validation needs them to match, and
+// leaving Kotlin's unset makes it warn on every build that it is falling back to 26.
 java {
     targetCompatibility = JavaVersion.toVersion(26)
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_26
+    }
 }
 
 tasks.test {
