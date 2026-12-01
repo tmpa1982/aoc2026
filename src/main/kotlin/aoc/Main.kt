@@ -4,6 +4,9 @@ import java.io.File
 import kotlin.system.exitProcess
 import kotlin.time.measureTimedValue
 
+/** Advent of Code has had 12 puzzles a year since 2025. */
+private const val LAST_DAY = 12
+
 /**
  * Usage:
  *   ./gradlew run                 runs every implemented day
@@ -14,7 +17,7 @@ import kotlin.time.measureTimedValue
  */
 fun main(args: Array<String>) {
     val requested = args.map { it.toIntOrNull() ?: usage("not a day number: $it") }
-    val days = requested.ifEmpty { (1..25).filter { findDay(it) != null } }
+    val days = requested.ifEmpty { (1..LAST_DAY).filter { findDay(it) != null } }
     if (days.isEmpty()) usage("no days implemented yet")
     days.forEach(::runDay)
 }
