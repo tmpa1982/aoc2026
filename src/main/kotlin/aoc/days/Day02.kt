@@ -35,14 +35,8 @@ private fun solve(digits: List<Int>): Int {
     var distance = 0
     var position = 0
     for (digit in digits) {
-        val deltaDistance = if (position == digit) {
-            codeMap.size
-        } else if (position < digit) {
-            digit - position
-        } else {
-            codeMap.size - position + digit
-        }
-        distance += deltaDistance
+        // Forward from position to digit, 1 to codeMap.size steps: the same colour is a full turn.
+        distance += (digit - position - 1).mod(codeMap.size) + 1
         position = digit
     }
     return distance
