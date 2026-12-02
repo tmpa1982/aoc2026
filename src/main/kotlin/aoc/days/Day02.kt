@@ -23,9 +23,11 @@ private fun solve1(input: String): Int {
 }
 
 private fun solve2(input: String): Int {
+    // The longest order. Each step is at most a full turn, short of one by how far back the next
+    // colour sits. Counting red as the top, going downwards falls short only by the distance from
+    // red back to the lowest colour used, and every order has to go back that far to reach it.
     val digits = toDigit(input)
-        .map { if (it == 0) 6 else it }
-        .sortedDescending()
+        .sortedByDescending { if (it == 0) codeMap.size else it }
     return solve(digits)
 }
 
