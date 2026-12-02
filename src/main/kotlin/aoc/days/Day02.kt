@@ -12,23 +12,13 @@ private val codeMap = mapOf(
 )
 
 object Day02 : Day {
-    override fun part1(input: String) = solve1(input)
+    override fun part1(input: String) = solve(toDigits(input))
 
-    override fun part2(input: String) = solve2(input)
-}
-
-private fun solve1(input: String): Int {
-    val digits = toDigit(input)
-    return solve(digits)
-}
-
-private fun solve2(input: String): Int {
     // The longest order. Each step is at most a full turn, short of one by how far back the next
     // colour sits. Counting red as the top, going downwards falls short only by the distance from
     // red back to the lowest colour used, and every order has to go back that far to reach it.
-    val digits = toDigit(input)
-        .sortedByDescending { if (it == 0) codeMap.size else it }
-    return solve(digits)
+    override fun part2(input: String) =
+        solve(toDigits(input).sortedByDescending { if (it == 0) codeMap.size else it })
 }
 
 private fun solve(digits: List<Int>): Int {
@@ -42,6 +32,6 @@ private fun solve(digits: List<Int>): Int {
     return distance
 }
 
-private fun toDigit(input: String): List<Int> {
+private fun toDigits(input: String): List<Int> {
     return input.map { requireNotNull(codeMap[it]) { "not a colour: '$it'" } }
 }
