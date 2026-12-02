@@ -12,11 +12,24 @@ private val codeMap = mapOf(
 )
 
 object Day02 : Day {
-    override fun part1(input: String) = solve(input)
+    override fun part1(input: String) = solve1(input)
+
+    override fun part2(input: String) = solve2(input)
 }
 
-private fun solve(input: String): Int {
+private fun solve1(input: String): Int {
     val digits = toDigit(input)
+    return solve(digits)
+}
+
+private fun solve2(input: String): Int {
+    val digits = toDigit(input)
+        .map { if (it == 0) 6 else it }
+        .sortedDescending()
+    return solve(digits)
+}
+
+private fun solve(digits: List<Int>): Int {
     var distance = 0
     var position = 0
     for (digit in digits) {

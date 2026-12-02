@@ -23,4 +23,24 @@ class Day02Test {
     fun part1_sample4() {
         assertEquals(35, Day02.part1("vvvvvv"))
     }
+
+    @Test
+    fun part2_sample1() {
+        assertEquals(32, Day02.part2("rybryb"))
+    }
+
+    @Test
+    fun part2_sample2() {
+        assertEquals(33, Day02.part2("vrvbvg"))
+    }
+
+    @Test
+    fun part2_sample3() {
+        assertEquals(55, Day02.part2("groovyyoyo"))
+    }
+
+    @Test
+    fun part2_sample4() {
+        assertEquals(103, Day02.part2("roygbvroygbvroygbv"))
+    }
 }
