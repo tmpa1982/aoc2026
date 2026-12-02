@@ -2,6 +2,7 @@ package aoc.days
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class Day02Test {
     @Test
@@ -42,5 +43,11 @@ class Day02Test {
     @Test
     fun part2_sample4() {
         assertEquals(103, Day02.part2("roygbvroygbvroygbv"))
+    }
+
+    @Test
+    fun `rejects an unknown colour`() {
+        assertFailsWith<IllegalArgumentException> { Day02.part1("royXgbv") }
+        assertFailsWith<IllegalArgumentException> { Day02.part2("roy gbv") }
     }
 }

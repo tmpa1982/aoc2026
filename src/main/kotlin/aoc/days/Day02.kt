@@ -47,5 +47,5 @@ private fun solve(digits: List<Int>): Int {
 }
 
 private fun toDigit(input: String): List<Int> {
-    return input.mapNotNull { codeMap[it] }
+    return input.map { requireNotNull(codeMap[it]) { "not a colour: '$it'" } }
 }
