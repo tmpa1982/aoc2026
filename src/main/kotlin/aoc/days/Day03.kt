@@ -4,9 +4,9 @@ import aoc.Day
 import kotlin.math.min
 
 object Day03 : Day {
-    override fun part1(input: String) = countSquares(input, false)
+    override fun part1(input: String) = countSquares(input, withRotation = false)
 
-    override fun part2(input: String) = countSquares(input, true)
+    override fun part2(input: String) = countSquares(input, withRotation = true)
 
     private fun countSquares(input: String, withRotation: Boolean): Long {
         val lines = input.lines().dropLastWhile { it.isEmpty() }
