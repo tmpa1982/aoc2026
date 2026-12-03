@@ -26,7 +26,7 @@ jobs:
       # Checks gradle/wrapper/gradle-wrapper.jar against Gradle's published checksums.
       - uses: gradle/actions/wrapper-validation@v6
 
-      # The same JDK as local development (build.gradle.kts targets 26 because Kotlin 2.4 can't target 27).
+      # The same JDK as local development; the build targets the JDK it runs on.
       # setup-java's own Gradle cache is used rather than gradle/actions/setup-gradle,
       # whose v6 caching requires accepting Gradle's separate proprietary terms.
       - uses: actions/setup-java@v6
