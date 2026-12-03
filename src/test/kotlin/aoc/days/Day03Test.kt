@@ -1,0 +1,115 @@
+package aoc.days
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class Day03Test {
+    @Test
+    fun part1_sample1() {
+        val input = """
+            #...#
+            .....
+            .....
+            .....
+            #...#
+        """.trimIndent()
+        assertEquals(1, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample2() {
+        val input = """
+            .#..#
+            .....
+            .....
+            .#..#
+            .....
+        """.trimIndent()
+        assertEquals(1, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample3() {
+        val input = """
+            .....
+            .....
+            .##..
+            .##..
+            .....
+        """.trimIndent()
+        assertEquals(1, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample4() {
+        val input = """
+            #..#
+            .##.
+            .##.
+            #..#
+        """.trimIndent()
+        assertEquals(2, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample5() {
+        val input = """
+            #...#
+            .....
+            ..#.#
+            .....
+            #.#.#
+        """.trimIndent()
+        assertEquals(2, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample6() {
+        val input = """
+            #...#..
+            .......
+            ..#...#
+            .......
+            #...#..
+            .......
+            ..#...#
+        """.trimIndent()
+        assertEquals(2, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample7() {
+        val input = """
+            .##..
+            .##.#
+            .....
+            #.##.
+            ..##.
+        """.trimIndent()
+        assertEquals(2, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample8() {
+        val input = """
+            #.#.#
+            .....
+            #.#.#
+            .....
+            #.#.#
+        """.trimIndent()
+        assertEquals(5, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_sample9() {
+        val input = """
+            #####
+            #####
+            #####
+            #####
+            #####
+        """.trimIndent()
+        assertEquals(30, Day03.part1(input))
+    }
+}
