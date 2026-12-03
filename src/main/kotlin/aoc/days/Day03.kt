@@ -31,12 +31,12 @@ object Day03 : Day {
     private fun countSquares(row: Int, col: Int, lines: List<String>, withRotation: Boolean): Long {
         val rotation = calculateRotation(row, col, lines)
         var result = 0L
-        for (width in 1 until rotation.maxWidth) {
-            val maxTilt = if (withRotation) rotation.maxTilt(width) else 0
+        for (dx in 1 until rotation.maxWidth) {
+            val maxTilt = if (withRotation) rotation.maxTilt(dx) else 0
             for (tilt in 0 .. maxTilt) {
-                if (lines[row + width][col - tilt] != '#') continue
-                if (lines[row + tilt][col + width] != '#') continue
-                if (lines[row + width + tilt][col + width - tilt] != '#') continue
+                if (lines[row + dx][col - tilt] != '#') continue
+                if (lines[row + tilt][col + dx] != '#') continue
+                if (lines[row + dx + tilt][col + dx - tilt] != '#') continue
                 ++result
             }
         }
