@@ -4,11 +4,11 @@ import aoc.Day
 import kotlin.math.min
 
 object Day03 : Day {
-    override fun part1(input: String) = countSquares(input)
+    override fun part1(input: String) = countSquares(input, false)
 
-    override fun part2(input: String) = countSquaresRotated(input)
+    override fun part2(input: String) = countSquares(input, true)
 
-    private fun countSquares(input: String): Int {
+    private fun countSquares(input: String, withRotation: Boolean): Int {
         val lines = input.lines()
         val width = lines[0].length
         var result = 0
@@ -16,53 +16,19 @@ object Day03 : Day {
             for (col in 0 until width - 1) {
                 val c = lines[row][col]
                 if (c == '#') {
-                    result += countSquares(row, col, lines)
+                    result += countSquares(row, col, lines, withRotation)
                 }
             }
         }
         return result
     }
 
-    private fun countSquares(row: Int, col: Int, lines: List<String>): Int {
-        val maxSquareSize = calculateMaxSize(row, col, lines)
-        var result = 0
-        for (i in 1 until maxSquareSize) {
-            if (lines[row + i][col] != '#') continue
-            if (lines[row][col + i] != '#') continue
-            if (lines[row + i][col + i] != '#') continue
-            ++result
-        }
-        return result
-    }
-
-    private fun calculateMaxSize(row: Int, col: Int, lines: List<String>): Int {
-        val width = lines[0].length
-        val height = lines.size
-        val maxWidth = width - col
-        val maxHeight = height - row
-        return min(maxWidth, maxHeight)
-    }
-
-    private fun countSquaresRotated(input: String): Int {
-        val lines = input.lines()
-        val width = lines[0].length
-        var result = 0
-        for (row in 0 until lines.size - 1) {
-            for (col in 0 until width - 1) {
-                val c = lines[row][col]
-                if (c == '#') {
-                    result += countSquaresRotated(row, col, lines)
-                }
-            }
-        }
-        return result
-    }
-
-    private fun countSquaresRotated(row: Int, col: Int, lines: List<String>): Int {
+    private fun countSquares(row: Int, col: Int, lines: List<String>, withRotation: Boolean): Int {
         val rotation = calculateRotation(row, col, lines)
         var result = 0
         for (width in 1 until rotation.maxWidth) {
-            for (tilt in 0 .. rotation.maxTilt(width)) {
+            val maxTilt = if (withRotation) rotation.maxTilt(width) else 0
+            for (tilt in 0 .. maxTilt) {
                 if (lines[row + width][col - tilt] != '#') continue
                 if (lines[row + tilt][col + width] != '#') continue
                 if (lines[row + width + tilt][col + width - tilt] != '#') continue
@@ -83,12 +49,8 @@ object Day03 : Day {
     }
 }
 
-class Rotation(val maxWidth: Int, private val col: Int, private val maxHeight: Int) {
+private class Rotation(val maxWidth: Int, private val col: Int, private val maxHeight: Int) {
     fun maxTilt(length: Int): Int {
         return min(col, maxHeight - 1 - length)
-    }
-
-    override fun toString(): String {
-        return "Width: $maxWidth, Max Height: $maxHeight, Col: $col"
     }
 }
