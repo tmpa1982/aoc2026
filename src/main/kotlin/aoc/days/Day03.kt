@@ -13,6 +13,8 @@ object Day03 : Day {
         val width = lines.firstOrNull()?.length ?: 0
         for ((index, line) in lines.withIndex()) {
             require(line.length == width) { "row ${index + 1} is ${line.length} wide, not $width" }
+            val unknown = line.firstOrNull { it != '#' && it != '.' }
+            require(unknown == null) { "not '#' or '.': '$unknown' in row ${index + 1}" }
         }
         var result = 0
         for (row in 0 until lines.size - 1) {
