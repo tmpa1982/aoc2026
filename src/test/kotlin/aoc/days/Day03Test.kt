@@ -216,4 +216,11 @@ class Day03Test {
         """.trimIndent()
         assertEquals(196, Day03.part2(input))
     }
+
+    @Test
+    fun `ignores a trailing newline`() {
+        assertEquals(1, Day03.part1("##\n##\n"))
+        assertEquals(1, Day03.part2("##\r\n##\r\n"))
+        assertEquals(0, Day03.part1("\n"))
+    }
 }

@@ -9,8 +9,8 @@ object Day03 : Day {
     override fun part2(input: String) = countSquares(input, true)
 
     private fun countSquares(input: String, withRotation: Boolean): Int {
-        val lines = input.lines()
-        val width = lines[0].length
+        val lines = input.lines().dropLastWhile { it.isEmpty() }
+        val width = lines.firstOrNull()?.length ?: 0
         var result = 0
         for (row in 0 until lines.size - 1) {
             for (col in 0 until width - 1) {
