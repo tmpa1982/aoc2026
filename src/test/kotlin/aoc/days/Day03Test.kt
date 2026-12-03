@@ -112,4 +112,108 @@ class Day03Test {
         """.trimIndent()
         assertEquals(30, Day03.part1(input))
     }
+
+    @Test
+    fun part2_sample1() {
+        val input = """
+            #...#
+            .....
+            .....
+            .....
+            #...#
+        """.trimIndent()
+        assertEquals(1, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_sample2() {
+        val input = """
+            .#...
+            ....#
+            .....
+            #....
+            ...#.
+        """.trimIndent()
+        assertEquals(1, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_sample3() {
+        val input = """
+            ..#..
+            .....
+            #...#
+            .....
+            ..#..
+        """.trimIndent()
+        assertEquals(1, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_sample4() {
+        val input = """
+            ....#..
+            .......
+            #......
+            .......
+            ......#
+            .......
+            ..#....
+        """.trimIndent()
+        assertEquals(1, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_sample5() {
+        val input = """
+            #..#..#
+            .......
+            .......
+            #..#..#
+            .......
+            .......
+            #..#..#
+        """.trimIndent()
+        assertEquals(6, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_sample6() {
+        val input = """
+            ..#....
+            ....#..
+            .#....#
+            ...#...
+            #....#.
+            ..#....
+            ....#..
+        """.trimIndent()
+        assertEquals(6, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_sample7() {
+        val input = """
+            #.###
+            .##.#
+            ##.##
+            .#.#.
+            .##.#
+        """.trimIndent()
+        assertEquals(5, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_sample8() {
+        val input = """
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+        """.trimIndent()
+        assertEquals(196, Day03.part2(input))
+    }
 }
