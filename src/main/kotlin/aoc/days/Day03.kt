@@ -11,6 +11,9 @@ object Day03 : Day {
     private fun countSquares(input: String, withRotation: Boolean): Int {
         val lines = input.lines().dropLastWhile { it.isEmpty() }
         val width = lines.firstOrNull()?.length ?: 0
+        for ((index, line) in lines.withIndex()) {
+            require(line.length == width) { "row ${index + 1} is ${line.length} wide, not $width" }
+        }
         var result = 0
         for (row in 0 until lines.size - 1) {
             for (col in 0 until width - 1) {

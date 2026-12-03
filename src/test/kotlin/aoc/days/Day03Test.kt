@@ -2,6 +2,7 @@ package aoc.days
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class Day03Test {
     @Test
@@ -222,5 +223,19 @@ class Day03Test {
         assertEquals(1, Day03.part1("##\n##\n"))
         assertEquals(1, Day03.part2("##\r\n##\r\n"))
         assertEquals(0, Day03.part1("\n"))
+    }
+
+    @Test
+    fun `rejects rows of different widths`() {
+        // A short first row used to hide the square in the last column.
+        val shortFirstRow = """
+            #.
+            .#
+            #.#
+            ...
+            #.#
+        """.trimIndent()
+        assertFailsWith<IllegalArgumentException> { Day03.part1(shortFirstRow) }
+        assertFailsWith<IllegalArgumentException> { Day03.part2("#.#\n...\n#.") }
     }
 }
