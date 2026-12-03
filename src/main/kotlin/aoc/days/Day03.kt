@@ -8,7 +8,7 @@ object Day03 : Day {
 
     override fun part2(input: String) = countSquares(input, true)
 
-    private fun countSquares(input: String, withRotation: Boolean): Int {
+    private fun countSquares(input: String, withRotation: Boolean): Long {
         val lines = input.lines().dropLastWhile { it.isEmpty() }
         val width = lines.firstOrNull()?.length ?: 0
         for ((index, line) in lines.withIndex()) {
@@ -16,7 +16,7 @@ object Day03 : Day {
             val unknown = line.firstOrNull { it != '#' && it != '.' }
             require(unknown == null) { "not '#' or '.': '$unknown' in row ${index + 1}" }
         }
-        var result = 0
+        var result = 0L
         for (row in 0 until lines.size - 1) {
             for (col in 0 until width - 1) {
                 val c = lines[row][col]
@@ -28,9 +28,9 @@ object Day03 : Day {
         return result
     }
 
-    private fun countSquares(row: Int, col: Int, lines: List<String>, withRotation: Boolean): Int {
+    private fun countSquares(row: Int, col: Int, lines: List<String>, withRotation: Boolean): Long {
         val rotation = calculateRotation(row, col, lines)
-        var result = 0
+        var result = 0L
         for (width in 1 until rotation.maxWidth) {
             val maxTilt = if (withRotation) rotation.maxTilt(width) else 0
             for (tilt in 0 .. maxTilt) {

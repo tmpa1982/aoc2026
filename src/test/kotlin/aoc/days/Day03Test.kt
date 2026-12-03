@@ -14,7 +14,7 @@ class Day03Test {
             .....
             #...#
         """.trimIndent()
-        assertEquals(1, Day03.part1(input))
+        assertEquals(1L, Day03.part1(input))
     }
 
     @Test
@@ -26,7 +26,7 @@ class Day03Test {
             .#..#
             .....
         """.trimIndent()
-        assertEquals(1, Day03.part1(input))
+        assertEquals(1L, Day03.part1(input))
     }
 
     @Test
@@ -38,7 +38,7 @@ class Day03Test {
             .##..
             .....
         """.trimIndent()
-        assertEquals(1, Day03.part1(input))
+        assertEquals(1L, Day03.part1(input))
     }
 
     @Test
@@ -49,7 +49,7 @@ class Day03Test {
             .##.
             #..#
         """.trimIndent()
-        assertEquals(2, Day03.part1(input))
+        assertEquals(2L, Day03.part1(input))
     }
 
     @Test
@@ -61,7 +61,7 @@ class Day03Test {
             .....
             #.#.#
         """.trimIndent()
-        assertEquals(2, Day03.part1(input))
+        assertEquals(2L, Day03.part1(input))
     }
 
     @Test
@@ -75,7 +75,7 @@ class Day03Test {
             .......
             ..#...#
         """.trimIndent()
-        assertEquals(2, Day03.part1(input))
+        assertEquals(2L, Day03.part1(input))
     }
 
     @Test
@@ -87,7 +87,7 @@ class Day03Test {
             #.##.
             ..##.
         """.trimIndent()
-        assertEquals(2, Day03.part1(input))
+        assertEquals(2L, Day03.part1(input))
     }
 
     @Test
@@ -99,7 +99,7 @@ class Day03Test {
             .....
             #.#.#
         """.trimIndent()
-        assertEquals(5, Day03.part1(input))
+        assertEquals(5L, Day03.part1(input))
     }
 
     @Test
@@ -111,7 +111,7 @@ class Day03Test {
             #####
             #####
         """.trimIndent()
-        assertEquals(30, Day03.part1(input))
+        assertEquals(30L, Day03.part1(input))
     }
 
     @Test
@@ -123,7 +123,7 @@ class Day03Test {
             .....
             #...#
         """.trimIndent()
-        assertEquals(1, Day03.part2(input))
+        assertEquals(1L, Day03.part2(input))
     }
 
     @Test
@@ -135,7 +135,7 @@ class Day03Test {
             #....
             ...#.
         """.trimIndent()
-        assertEquals(1, Day03.part2(input))
+        assertEquals(1L, Day03.part2(input))
     }
 
     @Test
@@ -147,7 +147,7 @@ class Day03Test {
             .....
             ..#..
         """.trimIndent()
-        assertEquals(1, Day03.part2(input))
+        assertEquals(1L, Day03.part2(input))
     }
 
     @Test
@@ -161,7 +161,7 @@ class Day03Test {
             .......
             ..#....
         """.trimIndent()
-        assertEquals(1, Day03.part2(input))
+        assertEquals(1L, Day03.part2(input))
     }
 
     @Test
@@ -175,7 +175,7 @@ class Day03Test {
             .......
             #..#..#
         """.trimIndent()
-        assertEquals(6, Day03.part2(input))
+        assertEquals(6L, Day03.part2(input))
     }
 
     @Test
@@ -189,7 +189,7 @@ class Day03Test {
             ..#....
             ....#..
         """.trimIndent()
-        assertEquals(6, Day03.part2(input))
+        assertEquals(6L, Day03.part2(input))
     }
 
     @Test
@@ -201,7 +201,7 @@ class Day03Test {
             .#.#.
             .##.#
         """.trimIndent()
-        assertEquals(5, Day03.part2(input))
+        assertEquals(5L, Day03.part2(input))
     }
 
     @Test
@@ -215,14 +215,14 @@ class Day03Test {
             #######
             #######
         """.trimIndent()
-        assertEquals(196, Day03.part2(input))
+        assertEquals(196L, Day03.part2(input))
     }
 
     @Test
     fun `ignores a trailing newline`() {
-        assertEquals(1, Day03.part1("##\n##\n"))
-        assertEquals(1, Day03.part2("##\r\n##\r\n"))
-        assertEquals(0, Day03.part1("\n"))
+        assertEquals(1L, Day03.part1("##\n##\n"))
+        assertEquals(1L, Day03.part2("##\r\n##\r\n"))
+        assertEquals(0L, Day03.part1("\n"))
     }
 
     @Test
