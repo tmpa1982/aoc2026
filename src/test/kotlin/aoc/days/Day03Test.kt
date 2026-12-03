@@ -114,6 +114,32 @@ class Day03Test {
         assertEquals(30L, Day03.part1(input))
     }
 
+    // The wide and tall grids below are each other's transpose, with the same squares. Square
+    // grids can't tell the grid's width from its height, so these catch the two being mixed up.
+    @Test
+    fun part1_wide() {
+        val input = """
+            .#...##
+            #.#..##
+            .#.....
+        """.trimIndent()
+        assertEquals(1L, Day03.part1(input))
+    }
+
+    @Test
+    fun part1_tall() {
+        val input = """
+            .#.
+            #.#
+            .#.
+            ...
+            ...
+            ##.
+            ##.
+        """.trimIndent()
+        assertEquals(1L, Day03.part1(input))
+    }
+
     @Test
     fun part2_sample1() {
         val input = """
@@ -216,6 +242,30 @@ class Day03Test {
             #######
         """.trimIndent()
         assertEquals(196L, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_wide() {
+        val input = """
+            .#...##
+            #.#..##
+            .#.....
+        """.trimIndent()
+        assertEquals(2L, Day03.part2(input))
+    }
+
+    @Test
+    fun part2_tall() {
+        val input = """
+            .#.
+            #.#
+            .#.
+            ...
+            ...
+            ##.
+            ##.
+        """.trimIndent()
+        assertEquals(2L, Day03.part2(input))
     }
 
     @Test
