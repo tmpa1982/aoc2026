@@ -5,33 +5,18 @@ import kotlin.test.assertEquals
 
 class Day04Test {
     @Test
-    fun minimumInstructions_sample1() {
-        assertEquals(3, Day04.minimumInstructions("rgbrgbrgbr"))
-    }
-
-    @Test
-    fun minimumInstructions_sample2() {
-        assertEquals(2, Day04.minimumInstructions("?rv"))
-    }
-
-    @Test
-    fun minimumInstructions_sample3() {
-        assertEquals(5, Day04.minimumInstructions("o??v???y"))
-    }
-
-    @Test
-    fun minimumInstructions_sample4() {
-        assertEquals(4, Day04.minimumInstructions("??bg?v??"))
-    }
-
-    @Test
-    fun minimumInstructions_sample5() {
-        assertEquals(1, Day04.minimumInstructions("??b?????"))
-    }
-
-    @Test
-    fun minimumInstructions_sample6() {
-        assertEquals(1, Day04.minimumInstructions("???"))
+    fun minimumInstructions_samples() {
+        val samples = listOf(
+            "rgbrgbrgbr" to 3,
+            "?rv" to 2,
+            "o??v???y" to 5,
+            "??bg?v??" to 4,
+            "??b?????" to 1,
+            "???" to 1,
+        )
+        for ([barCode, expected] in samples) {
+            assertEquals(expected, Day04.minimumInstructions(barCode), barCode)
+        }
     }
 
     @Test

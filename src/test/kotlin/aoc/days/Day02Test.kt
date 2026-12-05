@@ -6,43 +6,29 @@ import kotlin.test.assertFailsWith
 
 class Day02Test {
     @Test
-    fun part1_sample1() {
-        assertEquals(16, Day02.part1("obbvb"))
+    fun part1_samples() {
+        val samples = listOf(
+            "obbvb" to 16,
+            "roygbv" to 11,
+            "vbgyor" to 30,
+            "vvvvvv" to 35,
+        )
+        for ([input, expected] in samples) {
+            assertEquals(expected, Day02.part1(input), input)
+        }
     }
 
     @Test
-    fun part1_sample2() {
-        assertEquals(11, Day02.part1("roygbv"))
-    }
-
-    @Test
-    fun part1_sample3() {
-        assertEquals(30, Day02.part1("vbgyor"))
-    }
-
-    @Test
-    fun part1_sample4() {
-        assertEquals(35, Day02.part1("vvvvvv"))
-    }
-
-    @Test
-    fun part2_sample1() {
-        assertEquals(32, Day02.part2("rybryb"))
-    }
-
-    @Test
-    fun part2_sample2() {
-        assertEquals(33, Day02.part2("vrvbvg"))
-    }
-
-    @Test
-    fun part2_sample3() {
-        assertEquals(55, Day02.part2("groovyyoyo"))
-    }
-
-    @Test
-    fun part2_sample4() {
-        assertEquals(103, Day02.part2("roygbvroygbvroygbv"))
+    fun part2_samples() {
+        val samples = listOf(
+            "rybryb" to 32,
+            "vrvbvg" to 33,
+            "groovyyoyo" to 55,
+            "roygbvroygbvroygbv" to 103,
+        )
+        for ([input, expected] in samples) {
+            assertEquals(expected, Day02.part2(input), input)
+        }
     }
 
     @Test
