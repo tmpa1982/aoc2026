@@ -7,6 +7,10 @@ repositories {
     mavenCentral()
 }
 
+kotlin {
+    jvmToolchain(27)
+}
+
 dependencies {
     testImplementation(kotlin("test"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
