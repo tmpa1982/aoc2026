@@ -4,12 +4,44 @@ import aoc.Day
 
 object Day05 : Day {
     override fun part1(input: String): Int {
+        val buttons = parseButtons(input)
+        return solve(buttons, 0, 1).sum()
+    }
+
+    private fun parseButtons(input: String): List<Button> {
         val buttons = input
             .split(' ')
             .map { it.trimStart('[') }
             .map { it.trimEnd(']') }
             .map { createButton(it) }
-        return solve(buttons, 0, 1).sum()
+        return buttons
+    }
+
+    override fun part2(input: String): Int {
+        val buttons = parseButtons(input)
+        var hasNext = false
+        val accumulator = mutableSetOf<Int>()
+        accumulator.add(0)
+        do {
+            val newNumbers = solve2(buttons, accumulator)
+            accumulator.addAll(newNumbers)
+            hasNext = newNumbers.isNotEmpty()
+        } while (hasNext)
+        return accumulator.sum()
+    }
+
+    private fun solve2(buttons: List<Button>, accumulator: Set<Int>): Set<Int> {
+        val result = mutableSetOf<Int>()
+        for (number in accumulator) {
+            for (button in buttons) {
+                val newNumber = button.apply(number)
+                if (newNumber >= 10000) continue
+                if (!accumulator.contains(newNumber)) {
+                    result.add(newNumber)
+                }
+            }
+        }
+        return result
     }
 
     private fun createButton(input: String): Button {
