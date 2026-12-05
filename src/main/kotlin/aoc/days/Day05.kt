@@ -57,6 +57,7 @@ object Day05 : Day {
 
         if (input.startsWith('/')) {
             val number = input.substring(1).toInt()
+            require(number != 0) { "button \"$input\" divides by zero" }
             return DivisionButton(number)
         }
 
