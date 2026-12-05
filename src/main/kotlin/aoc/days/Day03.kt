@@ -1,6 +1,7 @@
 package aoc.days
 
 import aoc.Day
+import aoc.linesOf
 import kotlin.math.min
 
 object Day03 : Day {
@@ -9,12 +10,10 @@ object Day03 : Day {
     override fun part2(input: String) = countSquares(input, withRotation = true)
 
     private fun countSquares(input: String, withRotation: Boolean): Long {
-        val lines = input.lines()
+        val lines = input.linesOf("#.")
         val width = lines.firstOrNull()?.length ?: 0
         for ([index, line] in lines.withIndex()) {
-            require(line.length == width) { "row ${index + 1} is ${line.length} wide, not $width" }
-            val unknown = line.firstOrNull { it != '#' && it != '.' }
-            require(unknown == null) { "not '#' or '.': '$unknown' in row ${index + 1}" }
+            require(line.length == width) { "line ${index + 1} is ${line.length} wide, not $width" }
         }
         val height = lines.size
         var result = 0L
