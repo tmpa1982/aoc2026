@@ -20,14 +20,12 @@ object Day05 : Day {
 
     override fun part2(input: String): Int {
         val buttons = parseButtons(input)
-        var hasNext = false
         val accumulator = mutableSetOf<Int>()
         accumulator.add(0)
         do {
             val newNumbers = solve2(buttons, accumulator)
             accumulator.addAll(newNumbers)
-            hasNext = newNumbers.isNotEmpty()
-        } while (hasNext)
+        } while (newNumbers.isNotEmpty())
         return accumulator.sum()
     }
 
