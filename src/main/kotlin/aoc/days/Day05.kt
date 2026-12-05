@@ -9,8 +9,9 @@ object Day05 : Day {
     }
 
     private fun parseButtons(input: String): List<Button> {
-        val buttons = input
-            .split(' ')
+        val tokens = input.split(' ')
+        require("" !in tokens) { "expected buttons separated by single spaces" }
+        val buttons = tokens
             .map { it.trimStart('[') }
             .map { it.trimEnd(']') }
             .map { createButton(it) }
