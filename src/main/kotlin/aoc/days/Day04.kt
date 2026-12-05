@@ -9,7 +9,7 @@ object Day04 : Day {
 
     private fun barCodes(input: String): List<String> {
         val lines = input.lines().dropLastWhile { it.isEmpty() }
-        for ((index, line) in lines.withIndex()) {
+        for ([index, line] in lines.withIndex()) {
             val unknown = line.firstOrNull { it != '?' && it !in 'a'..'z' }
             require(unknown == null) { "not a color or '?': '$unknown' in line ${index + 1}" }
         }
@@ -26,7 +26,7 @@ object Day04 : Day {
     private fun fits(period: Int, barCode: String): Boolean {
         // slots[s] is the color already seen at the positions that are s mod period, '?' if none yet.
         val slots = CharArray(period) { '?' }
-        for ((index, c) in barCode.withIndex()) {
+        for ([index, c] in barCode.withIndex()) {
             if (c == '?') continue
             val slot = index % period
             if (slots[slot] == '?') {
