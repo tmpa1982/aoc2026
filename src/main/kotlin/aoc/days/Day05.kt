@@ -62,6 +62,9 @@ object Day05 : Day {
 
         val parts = input.split("->")
         if (parts.size == 2) {
+            require(parts.all { it.length == 1 && it[0] in '0'..'9' }) {
+                "button \"$input\" must replace a single digit with a single digit"
+            }
             val fromNumber = parts[0].toInt()
             val toNumber = parts[1].toInt()
             return ReplaceDigitButton(fromNumber, toNumber)
