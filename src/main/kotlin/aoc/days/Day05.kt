@@ -46,6 +46,7 @@ object Day05 : Day {
 
     private fun createButton(input: String): Button {
         if (input.isNotEmpty() && input.all { it in '0'..'9' }) {
+            require(input.length == 1) { "button \"$input\" has more than one digit" }
             return NumberButton(input.toInt())
         }
 
