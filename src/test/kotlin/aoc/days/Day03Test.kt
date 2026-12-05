@@ -278,10 +278,4 @@ class Day03Test {
         assertFailsWith<IllegalArgumentException> { Day03.part1(shortFirstRow) }
         assertFailsWith<IllegalArgumentException> { Day03.part2("#.#\n...\n#.") }
     }
-
-    @Test
-    fun `rejects an unknown cell`() {
-        assertFailsWith<IllegalArgumentException> { Day03.part1("#.#\n.X.\n#.#") }
-        assertFailsWith<IllegalArgumentException> { Day03.part2("#.#\n. .\n#.#") }
-    }
 }

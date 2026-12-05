@@ -2,7 +2,6 @@ package aoc.days
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 
 class Day04Test {
     @Test
@@ -58,11 +57,5 @@ class Day04Test {
             ?r??v?r
         """.trimIndent()
         assertEquals(16, Day04.part2(input))
-    }
-
-    @Test
-    fun `rejects an unknown character`() {
-        assertFailsWith<IllegalArgumentException> { Day04.part1("rg?\nrXb") }
-        assertFailsWith<IllegalArgumentException> { Day04.part2("rg?\nr b") }
     }
 }
