@@ -20,27 +20,18 @@ object Day05 : Day {
 
     override fun part2(input: String): Int {
         val buttons = parseButtons(input)
-        val accumulator = mutableSetOf<Int>()
-        accumulator.add(0)
-        do {
-            val newNumbers = solve2(buttons, accumulator)
-            accumulator.addAll(newNumbers)
-        } while (newNumbers.isNotEmpty())
-        return accumulator.sum()
-    }
-
-    private fun solve2(buttons: List<Button>, accumulator: Set<Int>): Set<Int> {
-        val result = mutableSetOf<Int>()
-        for (number in accumulator) {
+        val reached = mutableSetOf(0)
+        val queue = ArrayDeque(listOf(0))
+        while (queue.isNotEmpty()) {
+            val number = queue.removeFirst()
             for (button in buttons) {
                 val newNumber = button.apply(number)
-                if (newNumber >= 10000) continue
-                if (!accumulator.contains(newNumber)) {
-                    result.add(newNumber)
+                if (newNumber < 10000 && reached.add(newNumber)) {
+                    queue.addLast(newNumber)
                 }
             }
         }
-        return result
+        return reached.sum()
     }
 
     private fun createButton(input: String): Button {
