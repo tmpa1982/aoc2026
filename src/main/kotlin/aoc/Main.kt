@@ -14,7 +14,11 @@ fun main(args: Array<String>) {
         requested.associateWith(::findDay)
     }
     if (days.isEmpty()) usage("no days implemented yet")
-    for ([number, day] in days) runDay(number, day)
+    var failed = false
+    for ([number, day] in days) {
+        if (!runDay(number, day)) failed = true
+    }
+    if (failed) exitProcess(1)
 }
 
 fun findDay(number: Int): Day? {
@@ -32,21 +36,30 @@ fun findDay(number: Int): Day? {
     return instance as? Day ?: fail("aoc.days.$name must be declared as `object $name : Day`")
 }
 
-private fun runDay(number: Int, day: Day?) {
+private fun runDay(number: Int, day: Day?): Boolean {
     if (day == null) {
-        return System.err.println("Day $number: not implemented (expected object aoc.days.Day%02d)".format(number))
+        System.err.println("Day $number: not implemented (expected object aoc.days.Day%02d)".format(number))
+        return false
     }
     val file = File("inputs/day%02d.txt".format(number))
     if (!file.exists()) {
-        return System.err.println("Day $number: no input, save it to ${file.path} (https://adventofcode.com/2026/day/$number/input)")
+        System.err.println("Day $number: no input, save it to ${file.path} (https://adventofcode.com/2026/day/$number/input)")
+        return false
     }
     val input = file.readText().trimEnd('\r', '\n')
 
     println("Day $number")
+    var succeeded = true
     for ([part, solve] in listOf(1 to day::part1, 2 to day::part2)) {
-        val [answer, time] = measureTimedValue { solve(input) }
-        println("  Part $part: ${answer ?: "-"}  ($time)")
+        try {
+            val [answer, time] = measureTimedValue { solve(input) }
+            println("  Part $part: ${answer ?: "-"}  ($time)")
+        } catch (e: IllegalArgumentException) {
+            System.err.println("  Part $part: error: ${e.message}")
+            succeeded = false
+        }
     }
+    return succeeded
 }
 
 private fun usage(message: String): Nothing {
