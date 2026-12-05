@@ -3,17 +3,22 @@ package aoc.days
 import aoc.Day
 
 object Day04 : Day {
-    override fun part1(input: String) = solve(input)
+    override fun part1(input: String) = solvePart1(input)
 
-    override fun part2(input: String): Any? = null
+    override fun part2(input: String) = solvePart2(input)
 
-    fun solve(input: String): Long {
+    fun solvePart1(input: String): Long {
         val x = input
             .lines()
             .dropLastWhile { it.isEmpty() }
             .map { minimumInstructions(it) }
 
         return x.sum()
+    }
+
+    fun solvePart2(input: String): Long {
+        val oneLine = input.lines().joinToString("")
+        return minimumInstructions(oneLine)
     }
 
     fun minimumInstructions(barCode: String): Long {
