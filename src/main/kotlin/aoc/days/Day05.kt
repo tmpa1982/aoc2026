@@ -45,9 +45,8 @@ object Day05 : Day {
     }
 
     private fun createButton(input: String): Button {
-        val number = input.toIntOrNull()
-        if (number != null) {
-            return NumberButton(number)
+        if (input.isNotEmpty() && input.all { it in '0'..'9' }) {
+            return NumberButton(input.toInt())
         }
 
         if (input.startsWith('*')) {
