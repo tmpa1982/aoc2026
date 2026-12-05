@@ -53,38 +53,38 @@ object Day05 : Day {
         }
         return result
     }
-}
 
-abstract class Button {
-    abstract fun apply(number: Int): Int
-}
+    private abstract class Button {
+        abstract fun apply(number: Int): Int
+    }
 
-class BackspaceButton : Button() {
-    override fun apply(number: Int) = number / 10
-}
+    private class BackspaceButton : Button() {
+        override fun apply(number: Int) = number / 10
+    }
 
-class OctButton : Button() {
-    override fun apply(number: Int) = number.toString(8).toInt()
-}
+    private class OctButton : Button() {
+        override fun apply(number: Int) = number.toString(8).toInt()
+    }
 
-class NumberButton(val number: Int) : Button() {
-    override fun apply(number: Int) = number * 10 + this.number
-}
+    private class NumberButton(val number: Int) : Button() {
+        override fun apply(number: Int) = number * 10 + this.number
+    }
 
-class MultiplicationButton(val number: Int) : Button() {
-    override fun apply(number: Int) = number * this.number
-}
+    private class MultiplicationButton(val number: Int) : Button() {
+        override fun apply(number: Int) = number * this.number
+    }
 
-class DivisionButton(val number: Int) : Button() {
-    override fun apply(number: Int) = number / this.number
-}
+    private class DivisionButton(val number: Int) : Button() {
+        override fun apply(number: Int) = number / this.number
+    }
 
-class ReplaceDigitButton(fromNumber: Int, toNumber: Int) : Button() {
-    private val fromChar = fromNumber.toString()[0]
-    private val toChar = toNumber.toString()[0]
+    private class ReplaceDigitButton(fromNumber: Int, toNumber: Int) : Button() {
+        private val fromChar = fromNumber.toString()[0]
+        private val toChar = toNumber.toString()[0]
 
-    override fun apply(number: Int) = number
-        .toString()
-        .replace(fromChar, toChar)
-        .toInt()
+        override fun apply(number: Int) = number
+            .toString()
+            .replace(fromChar, toChar)
+            .toInt()
+    }
 }
