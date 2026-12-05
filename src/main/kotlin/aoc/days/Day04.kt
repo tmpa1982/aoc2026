@@ -22,22 +22,13 @@ object Day04 : Day {
     }
 
     fun minimumInstructions(barCode: String): Long {
-        val rightTrimmed = barCode.trimEnd { it == '?' }.toCharArray()
-        val chars = rightTrimmed
-            .distinct()
-            .filter { it != '?' }
+        val chars = barCode.toSet() - '?'
         if (chars.size < 2) return 1L
-        val min = chars.size
-        val max = rightTrimmed.size.toLong()
-        for (num in min until max) {
-            if (fits(num, rightTrimmed)) {
-                return num
-            }
-        }
-        return max
+        // A period as long as the bar code gives every position its own slot, so one always fits.
+        return (chars.size.toLong()..barCode.length).first { fits(it, barCode) }
     }
 
-    private fun fits(period: Long, barCode: CharArray): Boolean {
+    private fun fits(period: Long, barCode: String): Boolean {
         // slots[s] is the color already seen at the positions that are s mod period, '?' if none yet.
         val slots = CharArray(period.toInt()) { '?' }
         for ((index, c) in barCode.withIndex()) {
