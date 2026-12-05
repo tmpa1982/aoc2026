@@ -16,7 +16,7 @@ object Day04 : Day {
         return lines
     }
 
-    fun minimumInstructions(barCode: String): Int {
+    internal fun minimumInstructions(barCode: String): Int {
         val colors = barCode.toSet() - '?'
         if (colors.size < 2) return 1
         return (colors.size..barCode.length).first { fits(it, barCode) }

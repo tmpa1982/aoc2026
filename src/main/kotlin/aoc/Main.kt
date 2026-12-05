@@ -21,7 +21,7 @@ fun main(args: Array<String>) {
     if (failed) exitProcess(1)
 }
 
-fun findDay(number: Int): Day? {
+private fun findDay(number: Int): Day? {
     val name = "Day%02d".format(number)
     val cls = try {
         Class.forName("aoc.days.$name")
