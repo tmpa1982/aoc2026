@@ -20,8 +20,7 @@ object Day03 : Day {
         var result = 0L
         for (row in 0 until height - 1) {
             for (col in 0 until width - 1) {
-                val c = lines[row][col]
-                if (c == '#') {
+                if (lines[row][col] == '#') {
                     result += countSquaresFrom(row, col, lines, width, height, withRotation)
                 }
             }
