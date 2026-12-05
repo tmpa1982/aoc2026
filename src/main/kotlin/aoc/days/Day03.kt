@@ -9,7 +9,7 @@ object Day03 : Day {
     override fun part2(input: String) = countSquares(input, withRotation = true)
 
     private fun countSquares(input: String, withRotation: Boolean): Long {
-        val lines = input.lines().dropLastWhile { it.isEmpty() }
+        val lines = input.lines()
         val width = lines.firstOrNull()?.length ?: 0
         for ([index, line] in lines.withIndex()) {
             require(line.length == width) { "row ${index + 1} is ${line.length} wide, not $width" }

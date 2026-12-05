@@ -8,7 +8,7 @@ object Day04 : Day {
     override fun part2(input: String) = minimumInstructions(barCodes(input).joinToString(""))
 
     private fun barCodes(input: String): List<String> {
-        val lines = input.lines().dropLastWhile { it.isEmpty() }
+        val lines = input.lines()
         for ([index, line] in lines.withIndex()) {
             val unknown = line.firstOrNull { it != '?' && it !in 'a'..'z' }
             require(unknown == null) { "not a color or '?': '$unknown' in line ${index + 1}" }

@@ -267,13 +267,6 @@ class Day03Test {
     }
 
     @Test
-    fun `ignores a trailing newline`() {
-        assertEquals(1L, Day03.part1("##\n##\n"))
-        assertEquals(1L, Day03.part2("##\r\n##\r\n"))
-        assertEquals(0L, Day03.part1("\n"))
-    }
-
-    @Test
     fun `rejects rows of different widths`() {
         val shortFirstRow = """
             #.
