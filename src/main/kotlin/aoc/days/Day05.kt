@@ -38,7 +38,7 @@ object Day05 : Day {
         return when (input) {
             "bksp" -> BackspaceButton()
             "oct" -> OctButton()
-            else -> throw Exception()
+            else -> throw IllegalArgumentException("unknown button \"$input\"")
         }
     }
 
