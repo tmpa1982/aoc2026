@@ -30,21 +30,24 @@ object Day04 : Day {
         val min = chars.size
         val max = rightTrimmed.size.toLong()
         for (num in min until max) {
-            if (isCorrectInstructionNumber(num, rightTrimmed)) {
+            if (fits(num, rightTrimmed)) {
                 return num
             }
         }
         return max
     }
 
-    private fun isCorrectInstructionNumber(numInstructions: Long, barCode: CharArray): Boolean {
-        for (mod in 0 until numInstructions) {
-            val distinctCharCount = barCode
-                .filterIndexed { index, _ -> index % numInstructions == mod }
-                .filter { it != '?' }
-                .distinct()
-                .count()
-            if (distinctCharCount > 1) return false
+    private fun fits(period: Long, barCode: CharArray): Boolean {
+        // slots[s] is the color already seen at the positions that are s mod period, '?' if none yet.
+        val slots = CharArray(period.toInt()) { '?' }
+        for ((index, c) in barCode.withIndex()) {
+            if (c == '?') continue
+            val slot = (index % period).toInt()
+            if (slots[slot] == '?') {
+                slots[slot] = c
+            } else if (slots[slot] != c) {
+                return false
+            }
         }
         return true
     }
