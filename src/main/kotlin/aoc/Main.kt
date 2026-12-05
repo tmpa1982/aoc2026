@@ -23,7 +23,7 @@ fun main(args: Array<String>) {
         requested.associateWith(::findDay)
     }
     if (days.isEmpty()) usage("no days implemented yet")
-    for ((number, day) in days) runDay(number, day)
+    for ([number, day] in days) runDay(number, day)
 }
 
 fun findDay(number: Int): Day? {
@@ -53,8 +53,8 @@ private fun runDay(number: Int, day: Day?) {
     val input = file.readText().trimEnd('\r', '\n')
 
     println("Day $number")
-    for ((part, solve) in listOf(1 to day::part1, 2 to day::part2)) {
-        val (answer, time) = measureTimedValue { solve(input) }
+    for ([part, solve] in listOf(1 to day::part1, 2 to day::part2)) {
+        val [answer, time] = measureTimedValue { solve(input) }
         println("  Part $part: ${answer ?: "-"}  ($time)")
     }
 }
