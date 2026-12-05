@@ -44,7 +44,7 @@ class Day04Test {
             ??b?????
             ???
         """.trimIndent()
-        assertEquals(16L, Day04.part1(input))
+        assertEquals(16, Day04.part1(input))
     }
 
     @Test
@@ -71,6 +71,6 @@ class Day04Test {
             ?????
             ?r??v?r
         """.trimIndent()
-        assertEquals(16L, Day04.part2(input))
+        assertEquals(16, Day04.part2(input))
     }
 }
