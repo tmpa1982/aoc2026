@@ -41,7 +41,7 @@ object Day03 : Day {
         // one dx rows down and tilt columns left; the bottom one takes both steps.
         for (dx in 1 until min(width - col, height - row)) {
             val maxTilt = if (withRotation) min(col, height - 1 - row - dx) else 0
-            for (tilt in 0 .. maxTilt) {
+            for (tilt in 0..maxTilt) {
                 if (lines[row + dx][col - tilt] != '#') continue
                 if (lines[row + tilt][col + dx] != '#') continue
                 if (lines[row + dx + tilt][col + dx - tilt] != '#') continue
