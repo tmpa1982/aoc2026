@@ -37,8 +37,6 @@ object Day03 : Day {
         withRotation: Boolean,
     ): Long {
         var result = 0L
-        // From the top corner, the right one is dx columns over and tilt rows down, and the left
-        // one dx rows down and tilt columns left; the bottom one takes both steps.
         for (dx in 1 until min(width - col, height - row)) {
             val maxTilt = if (withRotation) min(col, height - 1 - row - dx) else 0
             for (tilt in 0..maxTilt) {

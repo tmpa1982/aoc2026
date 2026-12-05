@@ -4,17 +4,8 @@ import java.io.File
 import kotlin.system.exitProcess
 import kotlin.time.measureTimedValue
 
-/** Advent of Code has had 12 puzzles a year since 2025. */
 private const val LAST_DAY = 12
 
-/**
- * Usage:
- *   ./gradlew run                 runs every implemented day
- *   ./gradlew run --args="3"      runs day 3
- *   ./gradlew run --args="3 4"    runs days 3 and 4
- *
- * Input for day N is read from inputs/dayNN.txt.
- */
 fun main(args: Array<String>) {
     val requested = args.map { it.toIntOrNull() ?: usage("not a day number: $it") }
     val days = if (requested.isEmpty()) {
@@ -33,7 +24,6 @@ fun findDay(number: Int): Day? {
     } catch (_: ClassNotFoundException) {
         return null
     }
-    // A Kotlin `object` exposes its instance as a static INSTANCE field; a `class` has none.
     val instance = try {
         cls.getField("INSTANCE").get(null)
     } catch (_: NoSuchFieldException) {

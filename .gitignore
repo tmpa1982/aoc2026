@@ -4,6 +4,4 @@ build/
 out/
 .idea/
 *.iml
-
-# Puzzle inputs are personal; Advent of Code asks that they not be shared.
 inputs/

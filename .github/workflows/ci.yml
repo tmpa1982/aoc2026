@@ -9,7 +9,6 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch or PR supersedes the run in progress.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -23,18 +22,13 @@ jobs:
         with:
           persist-credentials: false
 
-      # Checks gradle/wrapper/gradle-wrapper.jar against Gradle's published checksums.
       - uses: gradle/actions/wrapper-validation@v6
 
-      # The same JDK as local development; the build targets the JDK it runs on.
-      # setup-java's own Gradle cache is used rather than gradle/actions/setup-gradle,
-      # whose v6 caching requires accepting Gradle's separate proprietary terms.
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 27
           cache: gradle
 
-      # Compiles main and test sources and runs the tests. Puzzle inputs aren't committed, so the solutions aren't run.
       - name: Build and test
         run: ./gradlew build

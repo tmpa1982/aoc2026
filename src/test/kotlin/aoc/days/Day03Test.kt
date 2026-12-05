@@ -114,8 +114,6 @@ class Day03Test {
         assertEquals(30L, Day03.part1(input))
     }
 
-    // The wide and tall grids below are each other's transpose, with the same squares. Square
-    // grids can't tell the grid's width from its height, so these catch the two being mixed up.
     @Test
     fun part1_wide() {
         val input = """
@@ -277,7 +275,6 @@ class Day03Test {
 
     @Test
     fun `rejects rows of different widths`() {
-        // A short first row used to hide the square in the last column.
         val shortFirstRow = """
             #.
             .#

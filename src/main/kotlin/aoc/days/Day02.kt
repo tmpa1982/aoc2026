@@ -14,9 +14,6 @@ private val codeMap = mapOf(
 object Day02 : Day {
     override fun part1(input: String) = solve(toDigits(input))
 
-    // The longest order. Each step is at most a full turn, short of one by how far back the next
-    // colour sits. Counting red as the top, going downwards falls short only by the distance from
-    // red back to the lowest colour used, and every order has to go back that far to reach it.
     override fun part2(input: String) =
         solve(toDigits(input).sortedByDescending { if (it == 0) codeMap.size else it })
 }
@@ -25,7 +22,6 @@ private fun solve(digits: List<Int>): Int {
     var distance = 0
     var position = 0
     for (digit in digits) {
-        // Forward from position to digit, 1 to codeMap.size steps: the same colour is a full turn.
         distance += (digit - position - 1).mod(codeMap.size) + 1
         position = digit
     }
