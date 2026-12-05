@@ -22,14 +22,14 @@ object Day03 : Day {
             for (col in 0 until width - 1) {
                 val c = lines[row][col]
                 if (c == '#') {
-                    result += countSquares(row, col, lines, width, height, withRotation)
+                    result += countSquaresFrom(row, col, lines, width, height, withRotation)
                 }
             }
         }
         return result
     }
 
-    private fun countSquares(
+    private fun countSquaresFrom(
         row: Int,
         col: Int,
         lines: List<String>,
