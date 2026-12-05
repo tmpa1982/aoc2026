@@ -52,12 +52,12 @@ object Day05 : Day {
         }
 
         if (input.startsWith('*')) {
-            val number = input.substring(1).toInt()
+            val number = operand(input)
             return MultiplicationButton(number)
         }
 
         if (input.startsWith('/')) {
-            val number = input.substring(1).toInt()
+            val number = operand(input)
             require(number != 0) { "button \"$input\" divides by zero" }
             return DivisionButton(number)
         }
@@ -77,6 +77,10 @@ object Day05 : Day {
             "oct" -> OctButton()
             else -> throw IllegalArgumentException("unknown button \"$input\"")
         }
+    }
+
+    private fun operand(button: String) = requireNotNull(button.substring(1).toIntOrNull()) {
+        "button \"$button\" needs a whole number after '${button[0]}'"
     }
 
     private fun solve(buttons: List<Button>, number: Int, level: Int): Set<Int> {
